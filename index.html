@@ -2,59 +2,209 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#061b0d">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAJAI</title>
+<meta name="theme-color" content="#061b0d">
+<link rel="manifest" href="./manifest.json">
+<title>MAJAI – Your AI</title>
 
 <style>
-* {
-  box-sizing: border-box;
+* { box-sizing: border-box; }
+
+:root {
+  --bg: #061b0d;
+  --panel: #0c2413;
+  --green: #65ff91;
+  --white: #ffffff;
+  --muted: #b7c9bc;
+  --border: #245b35;
 }
+
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: #050805;
-  color: #d7f5df;
+  background: var(--bg);
+  color: var(--white);
   font-family: Arial, sans-serif;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
 }
 
 header {
-  background: #0b160e;
-  border-bottom: 1px solid #174b28;
-  padding: 16px;
+  background: #09170d;
+  border-bottom: 1px solid var(--border);
+  padding: 16px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.brand {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
 .logo {
-  background: #050805;
-  color: #65ff91;
+  background: #102b19;
+  color: var(--green);
   padding: 12px;
-  border-radius: 12px;
-  font-size: 23px;
+  border-radius: 13px;
+  font-size: 25px;
 }
 
-header h2 {
+h1, h2, h3 { margin-top: 0; }
+
+.brand h1 {
+  color: var(--green);
   margin: 0;
-  color: #65ff91;
+  font-size: 25px;
 }
 
 .status {
-  color: #62d982;
+  color: var(--green);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 17px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover { color: var(--green); }
+
+section {
+  padding: 55px 6%;
+  max-width: 1050px;
+  margin: auto;
+}
+
+.hero {
+  text-align: center;
+  padding-top: 75px;
+  padding-bottom: 75px;
+}
+
+.hero h2 {
+  font-size: clamp(35px, 8vw, 58px);
+  color: var(--green);
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: white;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.tag {
+  color: var(--green);
+  letter-spacing: 3px;
   font-size: 12px;
-  margin-top: 4px;
+}
+
+.button {
+  display: inline-block;
+  background: #1b7136;
+  color: white;
+  padding: 14px 24px;
+  border-radius: 12px;
+  text-decoration: none;
+  border: 1px solid var(--green);
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.button:hover { background: #258d45; }
+
+.section-title {
+  color: var(--green);
+  font-size: 29px;
+  margin-bottom: 12px;
+}
+
+.description {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.card h3 {
+  color: white;
+  font-size: 22px;
+}
+
+.card p, .card li {
+  color: white;
+  line-height: 1.8;
+}
+
+.premium {
+  border: 1px solid var(--green);
+  box-shadow: 0 0 20px #65ff9115;
+}
+
+.premium h3 { color: var(--green); }
+
+.price {
+  color: var(--green);
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.badge {
+  display: inline-block;
+  background: #174b28;
+  color: var(--green);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 11px;
+}
+
+#chat-section {
+  max-width: 850px;
+}
+
+.chatbox {
+  background: #09170d;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  overflow: hidden;
+  margin-top: 25px;
+}
+
+.chat-heading {
+  padding: 15px;
+  border-bottom: 1px solid var(--border);
+  color: var(--green);
 }
 
 #chat {
-  flex: 1;
+  height: 350px;
   overflow-y: auto;
-  padding: 16px;
+  padding: 15px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -62,7 +212,7 @@ header h2 {
 
 .message {
   padding: 12px 15px;
-  border-radius: 15px;
+  border-radius: 14px;
   max-width: 85%;
   line-height: 1.5;
   white-space: pre-wrap;
@@ -72,22 +222,21 @@ header h2 {
 .user {
   align-self: flex-end;
   background: #174b28;
-  color: #e0ffe8;
+  color: white;
 }
 
 .ai {
   align-self: flex-start;
   background: #102318;
-  color: #aaf5bd;
-  border: 1px solid #194c2b;
+  color: white;
+  border: 1px solid var(--border);
 }
 
-form {
+#form {
   display: flex;
   gap: 8px;
   padding: 12px;
-  background: #0b160e;
-  border-top: 1px solid #174b28;
+  border-top: 1px solid var(--border);
 }
 
 input {
@@ -102,63 +251,175 @@ input {
   outline: none;
 }
 
-input:focus {
-  border-color: #65ff91;
-}
+input::placeholder { color: #b7c9bc; }
+input:focus { border-color: var(--green); }
 
 button {
   background: #1b7136;
   color: white;
-  border: none;
+  border: 1px solid var(--green);
   border-radius: 12px;
   padding: 0 18px;
   font-size: 20px;
   cursor: pointer;
 }
 
-button:disabled {
-  opacity: 0.5;
+button:disabled { opacity: 0.5; }
+
+.contact {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 25px;
+}
+
+.contact a {
+  color: var(--green);
+  text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 footer {
   text-align: center;
-  color: #397c4b;
-  font-size: 11px;
-  padding: 8px;
-  background: #0b160e;
+  padding: 25px;
+  color: var(--muted);
+  background: #09170d;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+
+@media(max-width: 500px) {
+  nav { gap: 12px; }
+  nav a { font-size: 12px; }
+  section { padding: 40px 5%; }
 }
 </style>
 </head>
 
 <body>
-  <script>
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js");
-}
-  </script>
 
 <header>
-  <div class="logo">🤖</div>
-  <div>
-    <h2>MAJAI</h2>
-    <div class="status">● SYSTEM ONLINE</div>
+  <div class="brand">
+    <div class="logo">🤖</div>
+    <div>
+      <h1>MAJAI</h1>
+      <div class="status">● SYSTEM ONLINE</div>
+    </div>
   </div>
+
+  <nav>
+    <a href="#home">Start</a>
+    <a href="#about">O nas</a>
+    <a href="#chat-section">Czat</a>
+    <a href="#plans">Pakiety</a>
+    <a href="#contact">Kontakt</a>
+  </nav>
 </header>
 
-<main id="chat">
-  <div class="message ai">
-    Siemka! 😎 Jestem MAJAI. O czym pogadamy?
+<section class="hero" id="home">
+  <div class="tag">YOUR AI. YOUR WORLD.</div>
+  <h2>POZNAJ MAJAI</h2>
+  <p>
+    Twoje własne AI.<br>
+    Rozmawiaj, pytaj i odkrywaj nowe możliwości.
+  </p>
+  <a class="button" href="#chat-section">ROZPOCZNIJ ROZMOWĘ</a>
+</section>
+
+<section id="about">
+  <h2 class="section-title">O MAJAI</h2>
+  <p class="description">
+    MAJAI to inteligentny asystent stworzony z myślą
+    o codziennych rozmowach, pytaniach i pomocy.
+    Naszym celem jest stworzenie przyjaznego AI
+    dostępnego na Twoim urządzeniu.
+  </p>
+</section>
+
+<section id="chat-section">
+  <h2 class="section-title">POROZMAWIAJ Z MAJAI</h2>
+  <p class="description">Twój asystent jest gotowy do rozmowy.</p>
+
+  <div class="chatbox">
+    <div class="chat-heading">🤖 MAJAI • SYSTEM ONLINE</div>
+
+    <main id="chat">
+      <div class="message ai">
+        Siemka! 😎 Jestem MAJAI. O czym pogadamy?
+      </div>
+    </main>
+
+    <form id="form">
+      <input id="message"
+        placeholder="Napisz wiadomość..."
+        autocomplete="off">
+      <button id="send" type="submit">➤</button>
+    </form>
   </div>
-</main>
+</section>
 
-<form id="form">
-  <input id="message" placeholder="Napisz wiadomość..." autocomplete="off">
-  <button id="send" type="submit">➤</button>
-</form>
+<section id="plans">
+  <h2 class="section-title">WYBIERZ SWÓJ PAKIET</h2>
+  <p class="description">MAJAI – dostępny w różnych wersjach.</p>
 
-<footer>MAJAI • YOUR AI ASSISTANT</footer>
+  <div class="cards">
+    <div class="card">
+      <span class="badge">DARMOWY</span>
+      <h3>MAJAI FREE</h3>
+      <div class="price">0 zł</div>
+      <ul>
+        <li>Rozmowy z MAJAI</li>
+        <li>Odpowiedzi na pytania</li>
+        <li>Pomoc na co dzień</li>
+      </ul>
+      <a href="#chat-section" class="button">WYPRÓBUJ</a>
+    </div>
+
+    <div class="card premium">
+      <span class="badge">✦ PREMIUM</span>
+      <h3>MAJAI PREMIUM</h3>
+      <div class="price">Wkrótce</div>
+      <ul>
+        <li>Rozszerzone możliwości AI</li>
+        <li>Dodatkowe funkcje</li>
+        <li>Wyjątkowe doświadczenie</li>
+      </ul>
+      <span class="badge">W PRZYGOTOWANIU</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">KONTAKT</h2>
+
+  <div class="contact">
+    <h3>Masz pytania?</h3>
+    <p class="description">
+      Chcesz zostać testerem MAJAI albo zgłosić problem?
+      Napisz do nas!
+    </p>
+    <p>
+      ✉️ <a href="mailto:blazejnasiedle@gmail.com">
+        blazejnasiedle@gmail.com
+      </a>
+    </p>
+    <a class="button"
+       href="mailto:blazejnasiedle@gmail.com?subject=MAJAI">
+       NAPISZ DO NAS
+    </a>
+  </div>
+</section>
+
+<footer>
+  MAJAI • YOUR AI ASSISTANT<br><br>
+  © 2026 MAJAI
+</footer>
 
 <script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+
 const WORKER_URL =
   "https://silent-hill-d97d.blazejnasiedle.workers.dev/";
 
@@ -220,7 +481,6 @@ form.addEventListener("submit", async (event) => {
   } catch (error) {
     waiting.textContent =
       "Nie udało mi się połączyć z AI. Spróbuj ponownie.";
-    messages.pop();
   }
 
   send.disabled = false;
