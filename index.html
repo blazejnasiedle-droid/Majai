@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -6,68 +7,119 @@
 <title>MAJAI</title>
 <style>
 body {
+  margin: 0;
   background: #101827;
   color: white;
-  font-family: Arial;
-  text-align: center;
-  padding: 20px;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
 }
-h1 { color: #43b9ff; }
+.app {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  box-sizing: border-box;
+}
+h1 { color: #56b5ff; text-align: center; }
 #chat {
-  background: #1d2b40;
-  padding: 15px;
-  height: 55vh;
+  flex: 1;
   overflow-y: auto;
-  border-radius: 12px;
-  text-align: left;
-}
-input {
-  width: 65%;
   padding: 12px;
-  border-radius: 8px;
-  border: none;
+  background: #1b293d;
+  border-radius: 14px;
+  min-height: 55vh;
+}
+.msg {
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.user { background: #245c91; }
+.bot { background: #304158; }
+form { display: flex; gap: 8px; margin-top: 12px; }
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 10px;
+  border: 0;
+  font-size: 16px;
 }
 button {
-  padding: 12px;
-  background: #168de2;
+  background: #1687df;
   color: white;
-  border: none;
-  border-radius: 8px;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 16px;
 }
 </style>
 </head>
 <body>
+<div class="app">
 <h1>🤖 MAJAI</h1>
-<p>My AI – Twój własny asystent!</p>
 <div id="chat">
-<p>MAJAI: Hej! 😎 Co robimy?</p>
+<div class="msg bot">Cześć! Jestem MAJAI. Pogadamy? 😎</div>
 </div>
-<br>
-<input id="msg" placeholder="Napisz do MAJAI...">
-<button onclick="send()">Wyślij</button>
-
+<form id="form">
+<input id="message" placeholder="Napisz do MAJAI..." autocomplete="off">
+<button type="submit">Wyślij</button>
+</form>
+</div>
 <script>
-function send() {
-  let input = document.getElementById("msg");
-  let text = input.value.trim();
+const WORKER_URL = "https://silent-hill-d97d.blazejnasiedle.workers.dev/";
+const chat = document.getElementById("chat");
+const form = document.getElementById("form");
+const input = document.getElementById("message");
+const messages = [];
+
+function addMessage(text, who) {
+  const div = document.createElement("div");
+  div.className = "msg " + who;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const text = input.value.trim();
   if (!text) return;
 
-  let chat = document.getElementById("chat");
-  chat.innerHTML += "<p><b>Ty:</b> " + text.replace(/</g,"&lt;") + "</p>";
-
-  let answer = "Jeszcze się uczę! 😁 Opowiedz mi więcej.";
-  let t = text.toLowerCase();
-
-  if (t.includes("cześć") || t.includes("hej")) answer = "Siemka! 😎";
-  else if (t.includes("jak masz na imię")) answer = "Jestem MAJAI! 🤖";
-  else if (t.includes("fs25")) answer = "Farming Simulator! 🚜";
-  else if (t.includes("żart")) answer = "Dlaczego traktor nie chodzi do szkoły? Bo ma już pole! 😂";
-  else if (t.includes("dzięki")) answer = "Nie ma sprawy!";
-
-  chat.innerHTML += "<p><b>MAJAI:</b> " + answer + "</p>";
-  chat.scrollTop = chat.scrollHeight;
   input.value = "";
-}
+  addMessage(text, "user");
+  messages.push({ role: "user", content: text });
+
+  const button = form.querySelector("button");
+  button.disabled = true;
+  button.textContent = "...";
+
+  try {
+    const response = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages })
+    });
+
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Błąd serwera");
+
+    const reply = data.reply || "Nie mam odpowiedzi.";
+    messages.push({ role: "assistant", content: reply });
+    addMessage(reply, "bot");
+  } catch (error) {
+    addMessage("Ups! Nie mogę połączyć się z AI: " + error.message, "bot");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Wyślij";
+    input.focus();
+  }
+});
 </script>
 </body>
 </html>
