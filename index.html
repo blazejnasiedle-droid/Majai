@@ -490,6 +490,15 @@ form.addEventListener("submit", async (event) => {
 </script>
 
 </body>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("MAJAI działa jako PWA!"))
+      .catch(error => console.error("Błąd PWA:", error));
+  });
+}
+  </script>
 </html>
 
 <section id="premium" style="
